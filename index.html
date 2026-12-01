@@ -10892,7 +10892,8 @@ async function abrirHistorialHitos() {
   document.getElementById('historial-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
   try {
-    var { data, error } = await sb.from('hitos').select('*').order('created_at', { ascending: false });
+    // Solo los hitos activos: un hito inactivo no debe verse en el historial (el admin los gestiona en Gestión → Hitos)
+    var { data, error } = await sb.from('hitos').select('*').eq('activo', true).order('created_at', { ascending: false });
     if (error) throw error;
     if (!data || data.length === 0) {
       body.innerHTML = '<div class="hist-empty">Todavía no hay hitos registrados.</div>';
