@@ -2302,6 +2302,89 @@
   #foro-overlay{padding:0;align-items:flex-end;}
 }
 </style>
+
+<style id="pres-style">
+#pres-overlay{position:fixed;inset:0;z-index:2147483000;background:#050F19;display:none;overflow:hidden;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;user-select:none;-webkit-user-select:none;}
+#pres-overlay.open{display:block;}
+#pres-overlay.idle{cursor:none;}
+#pres-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0A2846;overflow:hidden;color:#fff;}
+.pres-slide{position:absolute;inset:0;padding:110px 130px 120px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;
+  background:
+   radial-gradient(1100px 700px at 88% 8%,rgba(60,117,185,.38),transparent 62%),
+   radial-gradient(900px 600px at 0% 100%,rgba(117,168,219,.16),transparent 60%),
+   linear-gradient(160deg,#0D3157 0%,#0A2846 55%,#071C33 100%);}
+.pres-slide.on{opacity:1;visibility:visible;}
+.pres-slide::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 70%);pointer-events:none;}
+.pres-a{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms + 150ms);}
+.pres-slide.on .pres-a{opacity:1;transform:none;}
+.pres-eyebrow{font-size:30px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#75A8DB;}
+.pres-grad{background:linear-gradient(90deg,#A9CDF2,#75A8DB 45%,#3C75B9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.pres-chrome{position:absolute;left:130px;right:130px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:rgba(213,227,242,.62);z-index:5;pointer-events:none;}
+.pres-chrome b{color:#fff;font-weight:700;letter-spacing:.08em;}
+#pres-bar{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#3C75B9,#75A8DB);transition:width .5s ease;z-index:6;}
+/* portada */
+.pres-cover{display:flex;flex-direction:column;justify-content:center;}
+.pres-cover h1{margin:34px 0 0;font-size:196px;line-height:.98;font-weight:800;letter-spacing:-.035em;}
+.pres-cover .pres-sub{margin-top:46px;font-size:68px;font-weight:300;color:#D5E3F2;letter-spacing:-.01em;}
+.pres-cover .pres-for{position:absolute;left:130px;bottom:130px;font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:#9DB7D3;border-top:2px solid rgba(117,168,219,.45);padding-top:26px;}
+.pres-arcs{position:absolute;right:-260px;top:50%;width:1100px;height:1100px;margin-top:-550px;pointer-events:none;}
+/* gobernanza */
+.pres-gov h2{margin:30px 0 0;font-size:132px;line-height:1;font-weight:800;letter-spacing:-.03em;}
+.pres-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:190px;}
+.pres-trio div.c{border-top:4px solid #75A8DB;padding-top:34px;}
+.pres-trio .w{font-size:84px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;line-height:1.05;}
+.pres-trio .d{margin-top:26px;font-size:42px;line-height:1.35;color:#B8CCE2;font-weight:400;}
+/* números */
+.pres-nums h2{margin:26px 0 0;font-size:84px;font-weight:800;letter-spacing:-.025em;}
+.pres-numrow{position:absolute;left:130px;right:130px;top:380px;display:grid;grid-template-columns:1fr 1.15fr 1.7fr 1fr;gap:0;}
+.pres-num{position:relative;padding:0 20px 0 0;}
+.pres-num+.pres-num{padding-left:52px;border-left:2px solid rgba(117,168,219,.28);}
+.pres-num .n{font-size:270px;line-height:.9;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;}
+.pres-num .l{margin-top:34px;font-size:42px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#D5E3F2;}
+.pres-num .s{margin-top:12px;font-size:28px;color:#9DB7D3;letter-spacing:.02em;}
+/* ejes */
+.pres-eje{display:grid;grid-template-columns:680px 1fr;gap:100px;}
+.pres-eje .left{position:relative;padding-top:6px;display:flex;flex-direction:column;height:100%;}
+.pres-eje .big{font-size:330px;line-height:.82;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:3px var(--ec);opacity:.9;margin-top:34px;}
+.pres-eje .ttl{margin-top:26px;font-size:88px;line-height:1.02;font-weight:800;letter-spacing:-.03em;}
+.pres-eje .sub{margin-top:20px;margin-bottom:24px;font-size:34px;line-height:1.3;color:#B8CCE2;}
+.pres-eje .tot{margin-top:auto;display:flex;align-items:baseline;gap:20px;}
+.pres-eje .tot .n{font-size:150px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--ec);}
+.pres-eje .tot .l{font-size:34px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D5E3F2;}
+.pres-eje .right{display:flex;flex-direction:column;justify-content:center;gap:22px;padding-top:30px;}
+.pres-oe{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:32px;background:rgba(255,255,255,.055);border:2px solid rgba(255,255,255,.09);border-left:8px solid var(--ec);border-radius:22px;padding:26px 36px 26px 30px;}
+.pres-oe .cd{font-size:34px;font-weight:700;letter-spacing:.08em;color:var(--ec);}
+.pres-oe .tx{font-size:46px;font-weight:700;letter-spacing:-.015em;line-height:1.1;}
+.pres-oe .ct{text-align:right;font-size:60px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1;}
+.pres-oe .ct small{display:block;margin-top:4px;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9DB7D3;}
+/* áreas */
+.pres-areas h2{margin:24px 0 0;font-size:84px;font-weight:800;letter-spacing:-.025em;}
+.pres-agrid{position:absolute;left:130px;right:130px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:204px;gap:26px;}
+.pres-ar{position:relative;background:rgba(255,255,255,.055);border:2px solid rgba(255,255,255,.09);border-radius:22px;padding:26px 34px;overflow:hidden;}
+.pres-ar .sg{font-size:76px;font-weight:800;letter-spacing:-.02em;line-height:1;}
+.pres-ar .nm{margin-top:12px;font-size:27px;color:#B8CCE2;line-height:1.2;white-space:nowrap;}
+.pres-ar .ac{position:absolute;right:34px;top:16px;font-size:62px;font-weight:800;color:#75A8DB;font-variant-numeric:tabular-nums;line-height:1;text-align:right;}
+.pres-ar .ac small{display:block;margin-top:4px;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9DB7D3;}
+.pres-ar .bar{position:absolute;left:34px;right:34px;bottom:22px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);}
+.pres-ar .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3C75B9,#75A8DB);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1) .5s;}
+.pres-slide.on .pres-ar .bar i{width:var(--w);}
+/* cierre */
+.pres-end{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.pres-end h2{margin:30px 0 0;font-size:150px;line-height:1;font-weight:800;letter-spacing:-.035em;}
+.pres-end .line{margin-top:70px;display:flex;gap:30px;align-items:center;font-size:46px;font-weight:600;color:#D5E3F2;}
+.pres-end .line span.dot{width:12px;height:12px;border-radius:50%;background:#75A8DB;}
+.pres-end .pt{margin-top:60px;font-size:32px;letter-spacing:.2em;text-transform:uppercase;color:#9DB7D3;border-top:2px solid rgba(117,168,219,.45);padding-top:26px;}
+/* UI */
+#pres-ui{position:absolute;inset:0;pointer-events:none;z-index:10;transition:opacity .4s;}
+#pres-overlay.idle #pres-ui{opacity:0;}
+#pres-close,#pres-prev,#pres-next,#pres-fs{pointer-events:auto;position:absolute;background:rgba(5,15,25,.62);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;cursor:pointer;font:600 15px/1 'Inter',system-ui,sans-serif;padding:11px 16px;backdrop-filter:blur(4px);}
+#pres-close{top:18px;right:18px;}
+#pres-fs{top:18px;right:92px;}
+#pres-prev,#pres-next{top:50%;margin-top:-26px;width:52px;height:52px;padding:0;font-size:22px;}
+#pres-prev{left:16px;}#pres-next{right:16px;}
+#pres-close:hover,#pres-prev:hover,#pres-next:hover,#pres-fs:hover{background:#3C75B9;}
+#pres-help{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:14px;color:rgba(213,227,242,.8);background:rgba(5,15,25,.62);padding:8px 16px;border-radius:10px;letter-spacing:.04em;white-space:nowrap;}
+</style>
 </head>
 <body>
 
@@ -2966,6 +3049,12 @@ document.getElementById('welcomeOverlay').addEventListener('click', function(e){
             <path d="M4 2h6l4 4v9a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/><polyline points="10,2 10,6 14,6"/><line x1="6" y1="10" x2="10" y2="10"/><line x1="8" y1="8" x2="8" y2="12"/>
           </svg>
           Resumen ejecutivo
+        </button>
+        <button class="hdr-link-btn" onclick="presOpen(0)" title="Modo presentación (pantalla completa)" style="cursor:pointer;">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;">
+            <rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M8 11v3M5 14h6"/><path d="M5.5 8l2-2 1.5 1.5 2-2.5"/>
+          </svg>
+          Presentación
         </button>
       </div>
     </div>
@@ -12299,6 +12388,169 @@ function ttToggle(t) {
   var r = document.querySelector('#temasView tr.tt-row.sel');
   if (r) r.focus({preventScroll:true});
 }
+</script>
+
+<div id="pres-overlay" role="dialog" aria-label="Presentación Plan Estratégico FCE 2026–2030" aria-hidden="true">
+  <div id="pres-stage"></div>
+  <div id="pres-ui">
+    <button id="pres-fs" onclick="presFullscreen()" title="Pantalla completa (F)">⛶ Pantalla completa</button>
+    <button id="pres-close" onclick="presClose()" title="Cerrar (Esc)">✕</button>
+    <button id="pres-prev" onclick="presGo(-1)" aria-label="Anterior">‹</button>
+    <button id="pres-next" onclick="presGo(1)" aria-label="Siguiente">›</button>
+    <div id="pres-help">← → / espacio: navegar · F: pantalla completa · Esc: salir</div>
+  </div>
+</div>
+
+<script id="pres-script">
+(function(){
+  var COL={ee1:'#7DB4F0',ee2:'#5FD0A3',ee3:'#B992E8'};
+  var EJES=[
+    {k:'ee1',n:'01',t:'Vinculación',s:'Compromiso social y desarrollo territorial',oe:{'OE 1.1':'Vinculación territorial','OE 1.2':'Capacidad académico-tecnológica','OE 1.3':'Internacionalización'}},
+    {k:'ee2',n:'02',t:'Calidad académica',s:'Trayectorias estudiantiles y formación universitaria',oe:{'OE 2.1':'Planes de estudio','OE 2.2':'Permanencia y graduación','OE 2.3':'Formación continua','OE 2.4':'Posgrados','OE 2.5':'Investigación'}},
+    {k:'ee3',n:'03',t:'Gestión institucional',s:'Desarrollo organizacional y funcionamiento interno',oe:{'OE 3.1':'Procesos eficientes','OE 3.2':'Sistemas de información','OE 3.3':'Canales de atención','OE 3.4':'Articulación entre áreas','OE 3.5':'Gestión sostenible del edificio'}}
+  ];
+  var ANAME={BIE:'Bienestar Universitario',CD:'Consejo Directivo',EXT:'Extensión Universitaria',INV:'Investigación y Vinc. Tecnológica',PCI:'Planificación y Control',POS:'Posgrado',SAA:'Asuntos Académicos',SAF:'Administración y Finanzas',UCI:'Comunicación Institucional'};
+  var cur=0,slides=[],stage=null,idleT=null,open=false;
+
+  function data(){
+    var oes=(typeof OES!=='undefined')?OES:[], at=(typeof AREA_TOTALS!=='undefined')?AREA_TOTALS:{};
+    var areas=(typeof AREAS!=='undefined')?AREAS:Object.keys(at);
+    var tot=oes.reduce(function(a,o){return a+o.total;},0);
+    return {oes:oes,at:at,areas:areas,tot:tot};
+  }
+  function build(){
+    var d=data(), h=[];
+    var nEjes=EJES.length, nOe=d.oes.length, nAcc=d.tot, nAr=d.areas.length;
+    // 1 portada
+    h.push('<section class="pres-slide pres-cover">'+
+      '<svg class="pres-arcs" viewBox="0 0 1100 1100" fill="none"><circle cx="550" cy="550" r="520" stroke="#75A8DB" stroke-opacity=".22" stroke-width="2"/><circle cx="550" cy="550" r="400" stroke="#75A8DB" stroke-opacity=".30" stroke-width="2"/><circle cx="550" cy="550" r="280" stroke="#75A8DB" stroke-opacity=".42" stroke-width="2"/><circle cx="550" cy="550" r="160" fill="#3C75B9" fill-opacity=".22" stroke="#75A8DB" stroke-opacity=".6" stroke-width="2"/></svg>'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">Facultad de Ciencias Económicas · UNLP</div>'+
+      '<h1 class="pres-a" style="--i:1">Plan Estratégico<br><span class="pres-grad">2026–2030</span></h1>'+
+      '<div class="pres-sub pres-a" style="--i:2">Gobernanza Inteligente</div>'+
+      '<div class="pres-for pres-a" style="--i:3">Presentación al Consejo Directivo</div></section>');
+    // 2 gobernanza
+    h.push('<section class="pres-slide pres-gov">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">Orientación general del Plan</div>'+
+      '<h2 class="pres-a" style="--i:1">Gobernanza <span class="pres-grad">Inteligente</span></h2>'+
+      '<div class="pres-trio">'+
+        '<div class="c pres-a" style="--i:2"><div class="w">Información</div><div class="d">Decisiones basadas en datos</div></div>'+
+        '<div class="c pres-a" style="--i:3"><div class="w">Tecnología</div><div class="d">Herramientas digitales e inteligencia artificial</div></div>'+
+        '<div class="c pres-a" style="--i:4"><div class="w">Coordinación</div><div class="d">Articulación entre las áreas de la Facultad</div></div>'+
+      '</div></section>');
+    // 3 números
+    function num(n,l,s,i){return '<div class="pres-num pres-a" style="--i:'+i+'"><div class="n pres-grad" data-count="'+n+'">'+n+'</div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>';}
+    h.push('<section class="pres-slide pres-nums">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">El Plan en números</div>'+
+      '<h2 class="pres-a" style="--i:1">De la visión a la ejecución</h2>'+
+      '<div class="pres-numrow">'+num(nEjes,'Ejes','Lineamientos estratégicos',2)+num(nOe,'Objetivos','Objetivos estratégicos',3)+num(nAcc,'Acciones','Acciones concretas',4)+num(nAr,'Áreas','Secretarías y unidades',5)+'</div></section>');
+    // 4-6 ejes
+    EJES.forEach(function(e){
+      var oes=d.oes.filter(function(o){return o.ee===e.k;});
+      var tot=oes.reduce(function(a,o){return a+o.total;},0);
+      var rows=oes.map(function(o,i){
+        return '<div class="pres-oe pres-a" style="--i:'+(i+2)+'"><div class="cd">'+o.code+'</div><div class="tx">'+(e.oe[o.code]||o.desc)+'</div><div class="ct">'+o.total+'<small>acciones</small></div></div>';
+      }).join('');
+      h.push('<section class="pres-slide pres-eje" style="--ec:'+COL[e.k]+'">'+
+        '<div class="left"><div class="pres-eyebrow pres-a" style="--i:0;color:var(--ec)">Eje estratégico</div>'+
+        '<div class="big pres-a" style="--i:1">'+e.n+'</div>'+
+        '<div class="ttl pres-a" style="--i:2">'+e.t+'</div>'+
+        '<div class="sub pres-a" style="--i:3">'+e.s+'</div>'+
+        '<div class="tot pres-a" style="--i:4"><span class="n">'+tot+'</span><span class="l">acciones</span></div></div>'+
+        '<div class="right">'+rows+'</div></section>');
+    });
+    // 7 áreas
+    var mx=Math.max.apply(null,d.areas.map(function(a){return d.at[a]||0;}))||1;
+    var tiles=d.areas.map(function(a,i){
+      var v=d.at[a]||0;
+      return '<div class="pres-ar pres-a" style="--i:'+(i+2)+';--w:'+Math.round(v/mx*100)+'%"><div class="sg">'+a+'</div><div class="nm">'+(ANAME[a]||a)+'</div><div class="ac">'+v+'<small>acciones</small></div><div class="bar"><i></i></div></div>';
+    }).join('');
+    h.push('<section class="pres-slide pres-areas">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">Quiénes lo ejecutan</div>'+
+      '<h2 class="pres-a" style="--i:1">'+nAr+' áreas, un solo plan</h2>'+
+      '<div class="pres-agrid">'+tiles+'</div></section>');
+    // 8 cierre
+    h.push('<section class="pres-slide pres-end">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">Plan Estratégico 2026–2030</div>'+
+      '<h2 class="pres-a" style="--i:1">Gobernanza <span class="pres-grad">Inteligente</span></h2>'+
+      '<div class="line pres-a" style="--i:2"><span>'+nEjes+' ejes</span><span class="dot"></span><span>'+nOe+' objetivos</span><span class="dot"></span><span>'+nAcc+' acciones</span><span class="dot"></span><span>'+nAr+' áreas</span></div>'+
+      '<div class="pt pres-a" style="--i:3">Seguimiento en el Portal PE · FCE-UNLP</div></section>');
+    return h;
+  }
+  function chrome(i,n){
+    return '<div class="pres-chrome"><span><b>FCE · UNLP</b> &nbsp;Plan Estratégico 2026–2030</span><span>'+('0'+(i+1)).slice(-2)+' / '+('0'+n).slice(-2)+'</span></div>';
+  }
+  function fit(){
+    if(!stage)return;
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='scale('+s+')';
+    stage.style.left=((innerWidth-1920*s)/2)+'px';
+    stage.style.top=((innerHeight-1080*s)/2)+'px';
+  }
+  function countUp(sl){
+    sl.querySelectorAll('[data-count]').forEach(function(el){
+      var to=parseInt(el.getAttribute('data-count'),10)||0, t0=null, dur=1100;
+      function f(ts){ if(t0===null)t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e); if(p<1&&open)requestAnimationFrame(f); else el.textContent=to; }
+      el.textContent='0'; requestAnimationFrame(f);
+    });
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    var els=stage.querySelectorAll('.pres-slide');
+    els.forEach(function(el,k){el.classList.toggle('on',k===cur);});
+    document.getElementById('pres-bar').style.width=((cur+1)/slides.length*100)+'%';
+    countUp(els[cur]);
+    var p=document.getElementById('pres-prev'),n=document.getElementById('pres-next');
+    p.style.visibility=cur===0?'hidden':'visible'; n.style.visibility=cur===slides.length-1?'hidden':'visible';
+  }
+  function wake(){
+    var o=document.getElementById('pres-overlay'); o.classList.remove('idle');
+    clearTimeout(idleT); idleT=setTimeout(function(){o.classList.add('idle');},2800);
+  }
+  function key(e){
+    if(!open)return;
+    var k=e.key, used=true;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'||k==='ArrowDown')presGo(1);
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'||k==='ArrowUp')presGo(-1);
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(k==='Escape')presClose();
+    else if(k==='f'||k==='F')presFullscreen();
+    else if(/^[1-9]$/.test(k))show(parseInt(k,10)-1);
+    else used=false;
+    if(used){e.preventDefault();e.stopPropagation();}
+    wake();
+  }
+  function stageClick(ev){
+    if(ev.target.closest('#pres-ui button'))return;
+    var x=ev.clientX/innerWidth; presGo(x<0.22?-1:1);
+  }
+  window.presOpen=function(startAt){
+    var o=document.getElementById('pres-overlay'); stage=document.getElementById('pres-stage');
+    slides=build();
+    stage.innerHTML=slides.map(function(s,i){return s.replace('</section>',chrome(i,slides.length)+'</section>');}).join('')+'<div id="pres-bar"></div>';
+    open=true; o.classList.add('open'); o.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
+    var fab=document.getElementById('fab-asistente'); if(fab){fab.setAttribute('data-pres-hid',fab.style.display||'');fab.style.display='none';}
+    fit(); show(startAt||0); wake();
+    try{ if(!document.fullscreenElement && o.requestFullscreen) o.requestFullscreen().catch(function(){}); }catch(e){}
+  };
+  window.presClose=function(){
+    var o=document.getElementById('pres-overlay'); open=false;
+    o.classList.remove('open'); o.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow='';
+    var fab=document.getElementById('fab-asistente'); if(fab&&fab.hasAttribute('data-pres-hid')){fab.style.display=fab.getAttribute('data-pres-hid');fab.removeAttribute('data-pres-hid');}
+    try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+  };
+  window.presGo=function(d){ show(cur+d); };
+  window.presFullscreen=function(){
+    var o=document.getElementById('pres-overlay');
+    try{ if(document.fullscreenElement) document.exitFullscreen(); else o.requestFullscreen(); }catch(e){}
+  };
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',key,true);
+  document.addEventListener('mousemove',function(){ if(open)wake(); });
+  document.getElementById('pres-overlay').addEventListener('click',stageClick);
+})();
 </script>
 </body>
 </html>
