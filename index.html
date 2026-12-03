@@ -2304,6 +2304,8 @@
 </style>
 
 <style id="pres-style">
+@media (max-width:1500px){.pres-lbl{display:none;}.pres-btn-hdr{padding-left:9px!important;padding-right:9px!important;}}
+@media (max-width:1180px){.pres-btn-hdr{display:none!important;}}
 #pres-overlay{position:fixed;inset:0;z-index:2147483000;background:#050F19;display:none;overflow:hidden;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;user-select:none;-webkit-user-select:none;}
 #pres-overlay.open{display:block;}
 #pres-overlay.idle{cursor:none;}
@@ -2375,6 +2377,11 @@
 .pres-end .line span.dot{width:12px;height:12px;border-radius:50%;background:#75A8DB;}
 .pres-end .pt{margin-top:60px;font-size:32px;letter-spacing:.2em;text-transform:uppercase;color:#9DB7D3;border-top:2px solid rgba(117,168,219,.45);padding-top:26px;}
 /* UI */
+.pres-num .n,.pres-eje .tot .n,.pres-oe .ct .cn,.pres-ar .ac .cn{display:inline-block;transform-origin:left bottom;}
+.pres-oe .ct .cn,.pres-ar .ac .cn{transform-origin:right bottom;}
+.pres-num .n.run,.pres-eje .tot .n.run,.cn.run{filter:blur(.6px);}
+@keyframes pres-pop{0%{transform:scale(1);}35%{transform:scale(1.16);filter:drop-shadow(0 0 28px rgba(117,168,219,.9));}100%{transform:scale(1);filter:none;}}
+.pres-num .n.pop,.pres-eje .tot .n.pop,.cn.pop{animation:pres-pop .75s cubic-bezier(.2,.8,.2,1);}
 #pres-ui{position:absolute;inset:0;pointer-events:none;z-index:10;transition:opacity .4s;}
 #pres-overlay.idle #pres-ui{opacity:0;}
 #pres-close,#pres-prev,#pres-next,#pres-fs{pointer-events:auto;position:absolute;background:rgba(5,15,25,.62);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;cursor:pointer;font:600 15px/1 'Inter',system-ui,sans-serif;padding:11px 16px;backdrop-filter:blur(4px);}
@@ -3050,11 +3057,11 @@ document.getElementById('welcomeOverlay').addEventListener('click', function(e){
           </svg>
           Resumen ejecutivo
         </button>
-        <button class="hdr-link-btn" onclick="presOpen(0)" title="Modo presentación (pantalla completa)" style="cursor:pointer;">
+        <button class="hdr-link-btn pres-btn-hdr" onclick="presOpen(0)" title="Modo presentación (pantalla completa)" style="cursor:pointer;">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;">
             <rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M8 11v3M5 14h6"/><path d="M5.5 8l2-2 1.5 1.5 2-2.5"/>
           </svg>
-          Presentación
+          <span class="pres-lbl">Presentación</span>
         </button>
       </div>
     </div>
@@ -12438,7 +12445,7 @@ function ttToggle(t) {
         '<div class="c pres-a" style="--i:4"><div class="w">Coordinación</div><div class="d">Articulación entre las áreas de la Facultad</div></div>'+
       '</div></section>');
     // 3 números
-    function num(n,l,s,i){return '<div class="pres-num pres-a" style="--i:'+i+'"><div class="n pres-grad" data-count="'+n+'">'+n+'</div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>';}
+    function num(n,l,s,i){return '<div class="pres-num pres-a" style="--i:'+i+'"><div class="n pres-grad" data-count="'+n+'" data-delay="'+((i-2)*260)+'" data-dur="'+(1300+(i-2)*250)+'">'+n+'</div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>';}
     h.push('<section class="pres-slide pres-nums">'+
       '<div class="pres-eyebrow pres-a" style="--i:0">El Plan en números</div>'+
       '<h2 class="pres-a" style="--i:1">De la visión a la ejecución</h2>'+
@@ -12448,21 +12455,21 @@ function ttToggle(t) {
       var oes=d.oes.filter(function(o){return o.ee===e.k;});
       var tot=oes.reduce(function(a,o){return a+o.total;},0);
       var rows=oes.map(function(o,i){
-        return '<div class="pres-oe pres-a" style="--i:'+(i+2)+'"><div class="cd">'+o.code+'</div><div class="tx">'+(e.oe[o.code]||o.desc)+'</div><div class="ct">'+o.total+'<small>acciones</small></div></div>';
+        return '<div class="pres-oe pres-a" style="--i:'+(i+2)+'"><div class="cd">'+o.code+'</div><div class="tx">'+(e.oe[o.code]||o.desc)+'</div><div class="ct"><span class="cn" data-count="'+o.total+'" data-delay="'+(550+i*200)+'" data-dur="1100">'+o.total+'</span><small>acciones</small></div></div>';
       }).join('');
       h.push('<section class="pres-slide pres-eje" style="--ec:'+COL[e.k]+'">'+
         '<div class="left"><div class="pres-eyebrow pres-a" style="--i:0;color:var(--ec)">Eje estratégico</div>'+
         '<div class="big pres-a" style="--i:1">'+e.n+'</div>'+
         '<div class="ttl pres-a" style="--i:2">'+e.t+'</div>'+
         '<div class="sub pres-a" style="--i:3">'+e.s+'</div>'+
-        '<div class="tot pres-a" style="--i:4"><span class="n">'+tot+'</span><span class="l">acciones</span></div></div>'+
+        '<div class="tot pres-a" style="--i:4"><span class="n" data-count="'+tot+'" data-delay="450" data-dur="1400">'+tot+'</span><span class="l">acciones</span></div></div>'+
         '<div class="right">'+rows+'</div></section>');
     });
     // 7 áreas
     var mx=Math.max.apply(null,d.areas.map(function(a){return d.at[a]||0;}))||1;
     var tiles=d.areas.map(function(a,i){
       var v=d.at[a]||0;
-      return '<div class="pres-ar pres-a" style="--i:'+(i+2)+';--w:'+Math.round(v/mx*100)+'%"><div class="sg">'+a+'</div><div class="nm">'+(ANAME[a]||a)+'</div><div class="ac">'+v+'<small>acciones</small></div><div class="bar"><i></i></div></div>';
+      return '<div class="pres-ar pres-a" style="--i:'+(i+2)+';--w:'+Math.round(v/mx*100)+'%"><div class="sg">'+a+'</div><div class="nm">'+(ANAME[a]||a)+'</div><div class="ac"><span class="cn" data-count="'+v+'" data-delay="'+(450+i*110)+'" data-dur="1100">'+v+'</span><small>acciones</small></div><div class="bar"><i></i></div></div>';
     }).join('');
     h.push('<section class="pres-slide pres-areas">'+
       '<div class="pres-eyebrow pres-a" style="--i:0">Quiénes lo ejecutan</div>'+
@@ -12488,9 +12495,18 @@ function ttToggle(t) {
   }
   function countUp(sl){
     sl.querySelectorAll('[data-count]').forEach(function(el){
-      var to=parseInt(el.getAttribute('data-count'),10)||0, t0=null, dur=1100;
-      function f(ts){ if(t0===null)t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e); if(p<1&&open)requestAnimationFrame(f); else el.textContent=to; }
-      el.textContent='0'; requestAnimationFrame(f);
+      var to=parseInt(el.getAttribute('data-count'),10)||0, dl=parseInt(el.getAttribute('data-delay'),10)||0, dur=parseInt(el.getAttribute('data-dur'),10)||1100, t0=null;
+      el.classList.remove('pop','run'); el.textContent='0'; el.style.opacity='.35';
+      var tk=el._tk=(el._tk||0)+1;
+      function f(ts){
+        if(el._tk!==tk||!open)return;
+        if(t0===null)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur), e=p>=1?1:1-Math.pow(2,-10*p);
+        el.textContent=Math.round(to*e); el.style.opacity=String(.35+.65*Math.min(1,p*3));
+        if(p<1)requestAnimationFrame(f);
+        else{ el.textContent=to; el.style.opacity='1'; el.classList.remove('run'); void el.offsetWidth; el.classList.add('pop'); }
+      }
+      setTimeout(function(){ if(el._tk!==tk||!open)return; el.classList.add('run'); requestAnimationFrame(f); },dl+350);
     });
   }
   function show(i){
