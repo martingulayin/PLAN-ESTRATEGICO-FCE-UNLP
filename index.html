@@ -2392,6 +2392,21 @@
 #pres-close:hover,#pres-prev:hover,#pres-next:hover,#pres-fs:hover{background:#3C75B9;}
 #pres-help{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:14px;color:rgba(213,227,242,.8);background:rgba(5,15,25,.62);padding:8px 16px;border-radius:10px;letter-spacing:.04em;white-space:nowrap;}
 </style>
+
+<style id="ancho-style">
+/* Mejor aprovechamiento del ancho en pantallas grandes (antes quedaban columnas vacías a los costados) */
+#mensajesView .fr-wrap{max-width:1400px;}
+.lin-hub-cards{max-width:1000px;}
+#resumenView > div[style*="max-width:1100px"]{max-width:1400px!important;}
+#noticiasView > div[style*="max-width:860px"]{max-width:1200px!important;}
+.lt-resumen{max-width:1400px;}
+#panelarea-root .pa-body{max-width:1560px;}
+/* márgenes laterales más angostos y pestañas más compactas (solo pantallas > 900px) */
+@media (min-width:901px){
+header,.concept-bar,.portada-hero,.portada-stats,#seguimientoView.seg-view,.tb__hd,.tb__fi,.tb__bd,.lin-hero,.lin-gobernanza,.lin-alineacion,.lin-ejes,.lin-metodologia,.mv-switch,.legend-wrap,.controls-bar,.hint-bar,.table-wrap,.notes,#procesoView.proceso-view,#timelineView.lt-view,#areaView.area-view{padding-left:1.25rem!important;padding-right:1.25rem!important;}
+.tab-btn{padding-left:.75rem!important;padding-right:.75rem!important;font-size:.95rem!important;}
+}
+</style>
 </head>
 <body>
 
