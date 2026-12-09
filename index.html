@@ -2376,7 +2376,47 @@
 .pres-end .line{margin-top:70px;display:flex;gap:30px;align-items:center;font-size:46px;font-weight:600;color:#D5E3F2;}
 .pres-end .line span.dot{width:12px;height:12px;border-radius:50%;background:#75A8DB;}
 .pres-end .pt{margin-top:60px;font-size:32px;letter-spacing:.2em;text-transform:uppercase;color:#9DB7D3;border-top:2px solid rgba(117,168,219,.45);padding-top:26px;}
+/* cifras */
+.pres-cf h2{margin:24px 0 0;font-size:84px;font-weight:800;letter-spacing:-.025em;}
+.pres-cfgrid{position:absolute;left:130px;right:130px;top:300px;bottom:170px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:30px;}
+.pres-cfc{border-top:4px solid #75A8DB;padding-top:22px;min-width:0;}
+.pres-cfc .n{display:inline-block;transform-origin:left bottom;font-size:128px;line-height:.92;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+.pres-cfc .l{margin-top:16px;font-size:30px;font-weight:700;letter-spacing:.12em;line-height:1.25;text-transform:uppercase;color:#D5E3F2;}
+.pres-cfc .s{margin-top:8px;font-size:27px;line-height:1.3;color:#9DB7D3;}
+.pres-cfgrid.g5{grid-template-columns:repeat(6,minmax(0,1fr));}
+.pres-cfgrid.g5 .pres-cfc{grid-column:span 2;}
+.pres-cfgrid.g5 .pres-cfc:nth-child(4){grid-column:2 / span 2;}
+.pres-cfgrid.g5 .pres-cfc:nth-child(5){grid-column:4 / span 2;}
+.pres-cfc .n.run{filter:blur(.6px);}
+.pres-cfc .n.pop{animation:pres-pop .75s cubic-bezier(.2,.8,.2,1);}
+.pres-cfi{position:absolute;left:130px;right:130px;top:300px;bottom:170px;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:700px minmax(0,1fr);column-gap:90px;}
+.pres-cfi .hero{border-top:4px solid #75A8DB;padding-top:26px;display:flex;flex-direction:column;}
+.pres-cfi .hero .n{display:inline-block;align-self:flex-start;transform-origin:left bottom;font-size:230px;line-height:.9;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;}
+.pres-cfi .hero .n.run{filter:blur(.6px);}
+.pres-cfi .hero .n.pop{animation:pres-pop .75s cubic-bezier(.2,.8,.2,1);}
+.pres-cfi .hero .l{margin-top:22px;font-size:36px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D5E3F2;}
+.pres-cfi .hero .s{margin-top:10px;font-size:27px;line-height:1.3;color:#9DB7D3;}
+.pres-cfi .gen{margin-top:auto;font-size:26px;line-height:1.5;color:#B8CCE2;border-top:2px solid rgba(117,168,219,.28);padding-top:20px;}
+.pres-cfi .gen b{color:#fff;font-weight:700;}
+.pres-cfi .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:34px;}
+.pres-cfi .grid4 .pres-cfc .n{font-size:100px;}
+.pres-cfi .grid4 .pres-cfc .l{margin-top:14px;font-size:26px;letter-spacing:.02em;text-transform:none;font-weight:600;line-height:1.25;color:#D5E3F2;}
+.pres-src{position:absolute;left:130px;right:130px;bottom:92px;font-size:20px;line-height:1.4;color:#9DB7D3;letter-spacing:.01em;}
 /* UI */
+.pres-lg h2{margin:22px 0 0;font-size:84px;font-weight:800;letter-spacing:-.025em;}
+.pres-ejtag{position:absolute;right:130px;top:112px;font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFD27A;border:2px dashed rgba(255,210,122,.65);padding:10px 20px;border-radius:12px;}
+.pres-lgrid{position:absolute;left:130px;right:130px;top:330px;bottom:120px;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:var(--rh);gap:26px;align-content:center;}
+.pres-lc{position:relative;background:rgba(255,255,255,.055);border:2px solid rgba(255,255,255,.09);border-top:8px solid var(--ec);border-radius:22px;padding:26px 34px;display:flex;flex-direction:column;overflow:hidden;}
+.pres-lc .ix{font-size:64px;font-weight:800;color:transparent;-webkit-text-stroke:2px var(--ec);line-height:1;}
+.pres-lc .tt{margin-top:14px;font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-.015em;}
+.pres-lc .mt{margin-top:auto;display:flex;gap:12px;}
+.pres-lc .chip{font-size:24px;font-weight:700;letter-spacing:.1em;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;}
+.pres-lc .chip.o{background:transparent;border:2px solid var(--ec);color:var(--ec);}
+.pres-lc .hd{display:flex;justify-content:space-between;align-items:flex-start;}
+.pres-lc .fig{text-align:right;}
+.pres-lc .fig .cn{font-size:64px;font-weight:800;color:var(--ec);line-height:1;}
+.pres-lc .fig small{display:block;margin-top:4px;font-size:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9DB7D3;}
+.pres-lc .fig .cn{display:inline-block;transform-origin:right bottom;}
 .pres-num .n,.pres-eje .tot .n,.pres-oe .ct .cn,.pres-ar .ac .cn{display:inline-block;transform-origin:left bottom;}
 .pres-oe .ct .cn,.pres-ar .ac .cn{transform-origin:right bottom;}
 .pres-num .n.run,.pres-eje .tot .n.run,.cn.run{filter:blur(.6px);}
@@ -12496,6 +12536,33 @@ function ttToggle(t) {
       '<h2 class="pres-a" style="--i:1">Gobernanza <span class="pres-grad">Inteligente</span></h2>'+
       '<div class="line pres-a" style="--i:2"><span>'+nEjes+' ejes</span><span class="dot"></span><span>'+nOe+' objetivos</span><span class="dot"></span><span>'+nAcc+' acciones</span><span class="dot"></span><span>'+nAr+' áreas</span></div>'+
       '<div class="pt pres-a" style="--i:3">Seguimiento en el Portal PE · FCE-UNLP</div></section>');
+    // 9-10 La FCE en cifras (fuente: La Facultad en cifras, Edición 2026, p. 3)
+    function cf(t,cnt,dec,suf,l,s,i,dl,dur){return '<div class="pres-cfc pres-a" style="--i:'+i+'"><div class="n pres-grad" data-count="'+cnt+'"'+(dec?' data-dec="'+dec+'"':'')+(suf?' data-suf="'+suf+'"':'')+' data-delay="'+dl+'" data-dur="'+dur+'">'+t+'</div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>';}
+    h.push('<section class="pres-slide pres-cf">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">La FCE en cifras · Año académico 2025</div>'+
+      '<h2 class="pres-a" style="--i:1">La Facultad en una mirada</h2>'+
+      '<div class="pres-cfgrid g5">'+
+        cf('9.160',9160,0,'','Estudiantes','Variación respecto de 2021: −6,9%',2,0,1500)+
+        cf('2.721',2721,0,'','Ingresantes totales','Variación respecto de 2021: +17,1%',3,200,1500)+
+        cf('6.439',6439,0,'','Reinscriptos','70,3% de la población estudiantil',4,400,1500)+
+        cf('59,6%',59.6,1,'%','Rendimiento académico','+11,6 puntos porcentuales vs. 2021',5,600,1500)+
+        cf('406',406,0,'','Egresados','Variación respecto de 2021: +26,5%',6,800,1500)+
+      '</div>'+
+      '<div class="pres-src pres-a" style="--i:8">Rendimiento académico: porcentaje de reinscriptos con dos o más materias aprobadas durante el año académico. Los recuentos corresponden a registros por oferta académica. Fuente: SPyCI de la FCE-UNLP, en base a información de PIASAA (La Facultad en cifras, Edición 2026).</div></section>');
+    h.push('<section class="pres-slide pres-cf">'+
+      '<div class="pres-eyebrow pres-a" style="--i:0">La FCE en cifras · Caracterización al ingreso 2026</div>'+
+      '<h2 class="pres-a" style="--i:1">Quiénes se incorporan</h2>'+
+      '<div class="pres-cfi">'+
+        '<div class="hero pres-a" style="--i:2"><div class="n pres-grad" data-count="3925" data-delay="0" data-dur="1700">3.925</div><div class="l">Ingresantes preliminares</div><div class="s">Registros al momento de la inscripción</div>'+
+          '<div class="gen"><b>Género:</b> femenino 49,0% · masculino 49,9% · no binario 0,1% · sin información 0,9%</div></div>'+
+        '<div class="grid4">'+
+          cf('55,3%',55.3,1,'%','Proceden de fuera del Gran La Plata y partidos aledaños','',3,300,1400)+
+          cf('5,3%',5.3,1,'%','Nacidos en otros países','',4,500,1400)+
+          cf('49,9%',49.9,1,'%','Proceden de establecimientos secundarios de gestión pública','',5,700,1400)+
+          cf('54,3%',54.3,1,'%','Provienen de hogares sin experiencia universitaria completa','',6,900,1400)+
+        '</div>'+
+      '</div>'+
+      '<div class="pres-src pres-a" style="--i:8">Los ingresantes preliminares de 2026 no son directamente comparables con los ingresantes definitivos de 2025. Los recuentos corresponden a registros por oferta académica. Fuente: SPyCI de la FCE-UNLP, en base a información de PIASAA (La Facultad en cifras, Edición 2026).</div></section>');
     return h;
   }
   function chrome(i,n){
@@ -12508,18 +12575,26 @@ function ttToggle(t) {
     stage.style.left=((innerWidth-1920*s)/2)+'px';
     stage.style.top=((innerHeight-1080*s)/2)+'px';
   }
+  function fmtN(v,dec,fmt){
+    var s=dec?v.toFixed(dec):String(Math.round(v)), p=s.split('.'), ip=p[0];
+    if(fmt!=='raw') ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return dec?ip+','+p[1]:ip;
+  }
   function countUp(sl){
     sl.querySelectorAll('[data-count]').forEach(function(el){
-      var to=parseInt(el.getAttribute('data-count'),10)||0, dl=parseInt(el.getAttribute('data-delay'),10)||0, dur=parseInt(el.getAttribute('data-dur'),10)||1100, t0=null;
-      el.classList.remove('pop','run'); el.textContent='0'; el.style.opacity='.35';
+      var to=parseFloat(el.getAttribute('data-count'))||0, dec=parseInt(el.getAttribute('data-dec'),10)||0, fmt=el.getAttribute('data-fmt')||'',
+          pre=el.getAttribute('data-pre')||'', suf=el.getAttribute('data-suf')||'',
+          dl=parseInt(el.getAttribute('data-delay'),10)||0, dur=parseInt(el.getAttribute('data-dur'),10)||1100, t0=null;
+      function T(v){return pre+fmtN(v,dec,fmt)+suf;}
+      el.classList.remove('pop','run'); el.textContent=T(0); el.style.opacity='.35';
       var tk=el._tk=(el._tk||0)+1;
       function f(ts){
         if(el._tk!==tk||!open)return;
         if(t0===null)t0=ts;
         var p=Math.min(1,(ts-t0)/dur), e=p>=1?1:1-Math.pow(2,-10*p);
-        el.textContent=Math.round(to*e); el.style.opacity=String(.35+.65*Math.min(1,p*3));
+        el.textContent=T(to*e); el.style.opacity=String(.35+.65*Math.min(1,p*3));
         if(p<1)requestAnimationFrame(f);
-        else{ el.textContent=to; el.style.opacity='1'; el.classList.remove('run'); void el.offsetWidth; el.classList.add('pop'); }
+        else{ el.textContent=T(to); el.style.opacity='1'; el.classList.remove('run'); void el.offsetWidth; el.classList.add('pop'); }
       }
       setTimeout(function(){ if(el._tk!==tk||!open)return; el.classList.add('run'); requestAnimationFrame(f); },dl+350);
     });
