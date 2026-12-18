@@ -2,7 +2,7 @@ name: Supabase Keep-Alive
 
 on:
   schedule:
-    - cron: '0 8 */3 * *'
+    - cron: '0 8 */2 * *'
   workflow_dispatch:
 
 jobs:
@@ -12,19 +12,22 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Ping al endpoint REST de Supabase
+      - name: Ping RPC y lectura de tabla
         env:
           SUPA_URL: ${{ secrets.SUPA_URL }}
           SUPA_KEY: ${{ secrets.SUPA_ANON_KEY }}
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -X POST "${SUPA_URL}/rest/v1/rpc/keep_alive" \
-            -H "apikey: ${SUPA_KEY}" \
-            -H "Content-Type: application/json" \
-            -d '{}')
-          echo "HTTP status: $STATUS"
-          if [ "$STATUS" != "200" ]; then
-            echo "Error: se esperaba 200 y llegó $STATUS"
-            exit 1
-          fi
-          echo "Ping exitoso."
+          fail=0
+          check() {
+            STATUS=$(curl -s -o /tmp/body -w "%{http_code}" "$@" \
+              -H "apikey: ${SUPA_KEY}" \
+              -H "Authorization: Bearer ${SUPA_KEY}" \
+              -H "Content-Type: application/json")
+            echo "-> HTTP $STATUS"
+            if [ "$STATUS" != "200" ]; then cat /tmp/body; echo; fail=1; fi
+          }
+          echo "RPC keep_alive"
+          check -X POST "${SUPA_URL}/rest/v1/rpc/keep_alive" -d '{}'
+          echo "Lectura de tabla"
+          check "${SUPA_URL}/rest/v1/avisos?select=id&limit=1"
+          exit $fail
